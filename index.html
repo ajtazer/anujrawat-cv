@@ -24,11 +24,16 @@
   if (matchMedia('(max-width: 768px)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
     location.replace('resume.pdf');
   } else {
-    // Desktop: a gentle moving marquee in the tab title (pauses when the tab is hidden).
-    var msg = 'Anuj Rawat — Resume • ';
+    // Desktop: a dancing-neko tab title (pauses when the tab is hidden).
+    var frames = [
+      '🐱 nya~ Anuj Rawat (=^･ω･^=) ♪',
+      '😸 uwu Anuj Rawat (=^‥^=) ♫',
+      '😺 meow Anuj Rawat ฅ(^•ω•^)ฅ ♪',
+      '😻 >w< Anuj Rawat (=①ω①=) ♫'
+    ];
     var i = 0, timer = null;
-    function tick() { document.title = msg.slice(i) + msg.slice(0, i); i = (i + 1) % msg.length; }
-    function start() { if (!timer) timer = setInterval(tick, 280); }
+    function tick() { document.title = frames[i % frames.length]; i++; }
+    function start() { if (!timer) { tick(); timer = setInterval(tick, 420); } }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
     start();
